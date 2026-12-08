@@ -1,5 +1,6 @@
 package com.jetbrains.learn.productservicemarbatch.controllers;
 
+import com.jetbrains.learn.productservicemarbatch.exceptions.ProductNotFoundException;
 import com.jetbrains.learn.productservicemarbatch.models.Product;
 import com.jetbrains.learn.productservicemarbatch.services.ProductService;
 import org.springframework.http.HttpStatus;
@@ -21,7 +22,8 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable("id") Long id){
+    public ResponseEntity<Product> getProductById(@PathVariable("id") Long id)
+            throws ProductNotFoundException {
         Product product = productService.getProductById(id);
         if(product == null)
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);

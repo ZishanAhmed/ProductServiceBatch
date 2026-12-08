@@ -1,6 +1,7 @@
 package com.jetbrains.learn.productservicemarbatch.services;
 
 import com.jetbrains.learn.productservicemarbatch.dtos.FakeStoreProductDTO;
+import com.jetbrains.learn.productservicemarbatch.exceptions.ProductNotFoundException;
 import com.jetbrains.learn.productservicemarbatch.models.Category;
 import com.jetbrains.learn.productservicemarbatch.models.Product;
 import org.springframework.stereotype.Service;
@@ -19,14 +20,15 @@ public class FakeStoreProductService implements ProductService{
     }
 
     @Override
-    public Product getProductById(Long id) {
-        // https://fakestoreapi.com/products/1
+    public Product getProductById(Long id)
+            throws ProductNotFoundException {
         FakeStoreProductDTO fakeStoreProductDTO = restClient.get()
                 .uri("https://fakestoreapi.com/products/" + id)
                 .retrieve()
                 .body(FakeStoreProductDTO.class);
 
-        if(fakeStoreProductDTO == null) return null;
+        if(fakeStoreProductDTO == null)
+            throw new ProductNotFoundException(id, "Product with id " + id + "not found");
         // convert DTO into product object
         return convertFakeStoreProductDtoToProduct(fakeStoreProductDTO);
     }
